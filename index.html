@@ -1,228 +1,128 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><title>PERIKSA UJIAN</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12304a"><title>OMR Koreksi Otomatis</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--g:#14532d;--g2:#166534;--bg:#f3f4f6;--card:#fff;--tx:#111827;--mu:#6b7280;--bd:#e5e7eb;--ok:#bbf7d0;--no:#fecaca;--vf:#fde68a;--em:#e5e7eb;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--g:#4ade80;--g2:#22c55e;--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--bd:#334155;--ok:#166534;--no:#991b1b;--vf:#854d0e;--em:#334155;color-scheme:dark}}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif;padding-bottom:70px}
-header{background:#14532d;color:#fff;padding:14px 16px;font-weight:700;letter-spacing:.5px}
-main{max-width:860px;margin:auto;padding:12px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:auto}
-nav button{flex:1;min-width:64px;border:0;background:none;color:var(--mu);padding:10px 4px;font-size:11px;cursor:pointer}
-nav button.on{color:var(--g2);font-weight:700;border-top:3px solid var(--g2)}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.k b{display:block;font-size:24px;color:var(--g2)}.k span{color:var(--mu);font-size:12px}
-button.b,label.b{display:inline-block;background:#166534;color:#fff;border:0;border-radius:8px;padding:10px 14px;margin:3px 3px 3px 0;font-size:14px;cursor:pointer}
-button.b.s{background:var(--em);color:var(--tx)}button.b:disabled{opacity:.4}
-input,select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font-size:14px;max-width:100%}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
-.chip{border-radius:8px;padding:6px 2px;text-align:center;font-size:12px;cursor:pointer;color:#111}
-.chip b{display:block;font-size:15px}.ok{background:var(--ok)}.no{background:var(--no)}.vf{background:var(--vf)}.em{background:var(--em)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip{color:#f1f5f9}}
-.step{display:flex;gap:4px;font-size:11px;margin-bottom:10px}.step div{flex:1;text-align:center;padding:5px 0;border-radius:6px;background:var(--em);color:var(--mu)}.step .on{background:#166534;color:#fff}
-.cam{position:relative;background:#000;border-radius:12px;overflow:hidden}.cam video{width:100%;display:block;max-height:60vh}
-.frame{position:absolute;inset:6% 8%;border:3px dashed #4ade80;border-radius:8px;pointer-events:none}
-canvas{max-width:100%;touch-action:none;border-radius:8px}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px;border-bottom:1px solid var(--bd);text-align:left}
-.mu{color:var(--mu);font-size:12px}.sel{display:flex;gap:8px;margin:8px 0}.sel button{flex:1;padding:12px;font-size:18px;border-radius:8px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}.sel button.on{background:#166534;color:#fff;border-color:#166534}
-@media print{nav,header,.np{display:none}}
-</style></head><body>
-<header>PERIKSA UJIAN <span style="font-weight:400;font-size:12px">· pemeriksa LJK SMP/MTs, data tetap di perangkat</span></header>
-<main id="m"></main>
-<nav id="nav"></nav>
+:root{--navy:#12304a;--blue:#1769aa;--bg:#f3f6f9;--green:#16834a;--red:#c43d3d;--muted:#637381}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:#172533}
+header{background:var(--navy);color:white;padding:18px 16px 16px}header h1{font-size:20px;margin:0 0 4px}header p{margin:0;color:#d5e4ef;font-size:13px}
+main{max-width:850px;margin:auto;padding:14px}.card{background:white;border-radius:14px;padding:15px;margin:0 0 13px;box-shadow:0 2px 9px #12304a12}
+h2{font-size:17px;margin:0 0 12px}.sub{color:var(--muted);font-size:13px;line-height:1.5}
+.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:12px}.tab{border:1px solid #cbd5df;background:white;padding:10px 13px;border-radius:10px;white-space:nowrap;font-weight:600}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+button,.btn{border:0;border-radius:10px;padding:12px 14px;background:var(--blue);color:white;font-weight:650;font-size:14px;cursor:pointer;display:inline-block;text-align:center}button.secondary,.btn.secondary{background:#e8eef4;color:#20384c}button.danger{background:#a93434}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{font:inherit;padding:10px;border:1px solid #cbd5df;border-radius:9px;width:100%;background:white;color:#172533}
+label{font-size:13px;font-weight:650;display:block;margin:9px 0 5px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+video,canvas.preview{width:100%;background:#101820;border-radius:10px;max-height:65vh;object-fit:contain}
+#calCanvas{width:100%;background:#101820;border-radius:10px;touch-action:manipulation;display:block}
+.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#e8f2fb;color:#17527d;font-size:12px;font-weight:700}
+.notice{background:#fff8e7;border:1px solid #f1d99c;border-radius:10px;padding:11px;font-size:13px;line-height:1.5}
+.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px 6px;border-bottom:1px solid #e7edf2;text-align:center}th{background:#f4f7fa}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qitem{border:1px solid #dce4eb;border-radius:9px;padding:8px}.qitem strong{display:block;margin-bottom:5px}.opts{display:flex;gap:5px}.opts label{margin:0;flex:1;text-align:center;border:1px solid #dce4eb;border-radius:7px;padding:6px;font-size:12px}.opts input{width:auto}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat div{background:#f3f7fa;border-radius:10px;padding:10px;text-align:center}.stat b{font-size:20px;display:block}
+.hidden{display:none!important}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+@media(min-width:650px){.qgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>OMR – Koreksi Otomatis</h1><p>Pemindai lembar jawaban • 40 soal • A–D • Mobile</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="key">1. Kunci</button>
+<button class="tab" data-tab="camera">2. Pindai</button>
+<button class="tab" data-tab="results">3. Hasil</button>
+</div>
+
+<section id="key" class="pane">
+<div class="card">
+<h2>Pengaturan ujian</h2>
+<label>Nama ujian</label><input id="examName" value="Ujian / Penilaian">
+<div class="row"><div><label>Jumlah soal</label><input value="40" disabled></div><div><label>Opsi jawaban</label><input value="A – D" disabled></div></div>
+<p class="sub">Nomor 1–35 adalah pilihan ganda biasa (tepat 1 jawaban). Nomor 36–40 adalah pilihan ganda kompleks (tepat 2 jawaban).</p>
+<div id="keyGrid" class="qgrid"></div>
+<div class="actions"><button id="saveKey">Simpan kunci jawaban</button><button id="exportKey" class="secondary">Ekspor kunci</button></div>
+<div id="keyMsg" class="small" aria-live="polite"></div>
+</div>
+<div class="card"><h2>Aturan nilai</h2><p class="sub">Nomor 1–35 (PG biasa): benar = 1, salah/kosong = 0. Nomor 36–40 (PG kompleks, 2 kunci): skor parsial = jumlah opsi benar yang dipilih dikurangi jumlah opsi salah yang dipilih, dibagi 2; skor minimum 0 dan maksimum 1. Nilai akhir = total skor ÷ 40 × 100.</p></div>
+</section>
+
+<section id="camera" class="pane hidden">
+<div class="card">
+<h2>Kamera HP</h2><p class="sub">Gunakan kamera belakang. Letakkan lembar rata, seluruh area jawaban terlihat, pencahayaan merata, dan kamera tegak lurus.</p>
+<video id="video" autoplay playsinline muted></video>
+<canvas id="capture" class="preview hidden"></canvas>
+<div class="actions"><button id="startCam">Aktifkan kamera</button><button id="takePhoto" disabled>Ambil foto</button><label class="btn secondary" style="margin:0">Pilih foto<input id="filePhoto" type="file" accept="image/*" capture="environment" class="hidden"></label></div>
+<p class="small" id="camMsg">Kamera membutuhkan izin dan halaman HTTPS atau localhost.</p>
+</div>
+<div class="card">
+<h2>Kalibrasi format lembar yang sudah ada</h2>
+<div class="notice">Kalibrasi diperlukan karena setiap sekolah memiliki tata letak berbeda. Pada foto contoh yang sama, tandai pusat area jawaban untuk <b>A nomor 1</b>, <b>D nomor 1</b>, <b>A nomor 40</b>, dan <b>D nomor 40</b>. Sistem menginterpolasi posisi antarbaris. Ini bukan grid; pembacaan dilakukan dari area tanda di sekitar titik kalibrasi.</div>
+<div id="calWrap" class="hidden" style="margin-top:12px"><canvas id="calCanvas"></canvas><p class="sub" id="calPrompt">Titik 1 dari 4: sentuh pusat bulatan A nomor 1.</p><div class="actions"><button id="resetCal" class="secondary">Ulangi kalibrasi</button><button id="saveCal" disabled>Simpan kalibrasi</button></div></div>
+</div>
+<div class="card">
+<h2>Identitas peserta & koreksi</h2>
+<label>Nama peserta</label><input id="studentName" placeholder="Nama siswa">
+<label>Kelas / rombel</label><input id="studentClass" placeholder="Contoh: IX A">
+<label>Ambang deteksi tanda</label><input id="threshold" type="range" min="0.08" max="0.65" step="0.01" value="0.23"><div class="small">Saat ini: <span id="thresholdVal">0.23</span> — naikkan jika tanda pensil tipis tidak terbaca; turunkan jika banyak terbaca kosong sebagai terisi.</div>
+<div class="actions"><button id="scanBtn" disabled>Koreksi foto ini</button></div><div id="scanMsg" class="small"></div>
+</div>
+</section>
+
+<section id="results" class="pane hidden">
+<div class="card">
+<h2>Hasil koreksi</h2><div id="resultEmpty" class="sub">Belum ada hasil. Simpan kunci, kalibrasi lembar, lalu pindai foto peserta.</div>
+<div id="resultArea" class="hidden">
+<div class="stat"><div><b id="score">0</b><span class="small">Nilai</span></div><div><b id="correct">0</b><span class="small">Skor setara benar</span></div><div><b id="wrong">0</b><span class="small">Salah / kosong</span></div></div>
+<p id="resultIdentity"></p><div style="overflow:auto"><table><thead><tr><th>No.</th><th>Kunci</th><th>Jawaban</th><th>Skor</th><th>Status</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+<div class="actions"><button id="saveResult">Simpan ke rekap</button><button id="exportCsv" class="secondary">Unduh CSV</button></div>
+</div></div>
+<div class="card"><h2>Rekap peserta</h2><div id="recordsEmpty" class="sub">Belum ada peserta tersimpan.</div><div style="overflow:auto"><table id="recordsTable" class="hidden"><thead><tr><th>Nama</th><th>Kelas</th><th>Nilai</th><th>Tanggal</th></tr></thead><tbody id="recordsRows"></tbody></table></div><div class="actions"><button id="exportRecords" class="secondary">Ekspor rekap CSV</button><button id="clearRecords" class="danger">Hapus rekap</button></div></div>
+</section>
+<footer>OMR Mobile • Pemrosesan gambar dilakukan di perangkat. Hasil sangat bergantung pada kualitas foto dan ketepatan kalibrasi.</footer>
+</main>
 <script>
-const PGKEY="CBCCBDBCDADAACDCBBABCBADCDBBCDBCDBD".split(""),PGK=["AC","AB","CD","BC","BD"];
-let KEY=PGK.map?[...PGKEY,...PGK]:[];const L="ABCD";
-let CFG={pg:1,both:2.5,one:1.5,scale:1,mark:.15,unsure:.08};
-const DEF={t:[[.10,.178,.30,.178,.30,.625,.10,.625],[.405,.164,.608,.164,.608,.61,.405,.61],[.684,.147,.965,.147,.965,.50,.684,.50],[.40,.625,.62,.625,.62,.665,.40,.665]]};
-const TB=[{n:14,s:0},{n:14,s:14},{n:11,s:29}];
-let S={page:"dash",stage:0,img:null,q:null,ans:null,sel:-1,stream:null,res:[]};
-const PAGES=[["dash","Dashboard"],["scan","Scan"],["hasil","Hasil"],["rekap","Rekap"],["kunci","Kunci"],["set","Atur"]];
-/* ---------- storage (IndexedDB) ---------- */
-const db=new Promise((r,j)=>{try{const q=indexedDB.open("periksa",1);q.onupgradeneeded=()=>{q.result.createObjectStore("results",{keyPath:"id",autoIncrement:true});q.result.createObjectStore("kv")};q.onsuccess=()=>r(q.result);q.onerror=()=>j()}catch(e){j(e)}});
-const rq=r=>new Promise(o=>{r.onsuccess=()=>o(r.result);r.onerror=()=>o(null)});
-const st=async(n,m="readonly")=>(await db).transaction(n,m).objectStore(n);
-const kvget=async k=>{try{return await rq(await st("kv").then(s=>s.get(k)))}catch(e){return null}};
-const kvset=async(k,v)=>{try{await rq((await st("kv","readwrite")).put(v,k))}catch(e){}};
-const load=async()=>{try{S.res=await rq((await st("results")).getAll())||[]}catch(e){S.res=[]}};
-/* ---------- scoring ---------- */
-function score(a,K=KEY){let pgOk=0,pgNo=0,pgk=0,wrong=[],empty=[];
- a.forEach((x,i)=>{const s=x.sel;if(!s.length){empty.push(i+1);if(i<35)pgNo++;return}
-  if(i<35){if(s.length==1&&s[0]==K[i])pgOk++;else{pgNo++;wrong.push(i+1)}}
-  else{const h=s.length<=2?s.filter(v=>K[i].includes(v)).length:0;pgk+=h==2?CFG.both:h==1?CFG.one:0;if(h<2)wrong.push(i+1)}});
- const pg=pgOk*CFG.pg,k=pgk*CFG.scale;return{pgOk,pgNo,pg,pgk:k,total:pg+k,wrong,empty}}
-function state(a,i,K=KEY){if(a.st=="verify"&&!a.ok)return"vf";if(!a.sel.length)return"em";const s=a.sel;
- return(i<35?(s.length==1&&s[0]==K[i]):(s.length==2&&s.every(v=>K[i].includes(v))))?"ok":"no"}
-/* ---------- computer vision ---------- */
-const bil=(q,u,v)=>{const x=(q[0]+(q[2]-q[0])*u)*(1-v)+(q[6]+(q[4]-q[6])*u)*v,y=(q[1]+(q[3]-q[1])*u)*(1-v)+(q[7]+(q[5]-q[7])*u)*v;return[x,y]};
-const pct=(a,p)=>[...a].sort((x,y)=>x-y)[Math.floor(a.length*p)];
-function cellScore(g,W,H,q,r,nr,c){let N=12,d=0,d1=0,d2=0,n1=0,n2=0,v=[],P=[];
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){const[x,y]=bil(q,(c+.1+.8*(i+.5)/N)/4,(r+.1+.8*(j+.5)/N)/nr);
-  const xi=Math.min(W-1,Math.max(0,x|0)),yi=Math.min(H-1,Math.max(0,y|0));v.push(g[yi*W+xi])}
- const paper=pct(v,.75),t=v.length;v.forEach((l,k)=>{const i=k%N,j=(k/N)|0,dk=l<paper*.68?1:0;d+=dk;
-  if(Math.abs(i-j)<=1){d1+=dk;n1++}if(Math.abs(i+j-(N-1))<=1){d2+=dk;n2++}});
- return .5*d/t+.5*Math.min(d1/n1,d2/n2)}
-function detect(){const c=S.img,W=c.width,H=c.height,id=c.getContext("2d").getImageData(0,0,W,H).data,g=new Uint8Array(W*H);
- for(let i=0;i<W*H;i++)g[i]=.299*id[i*4]+.587*id[i*4+1]+.114*id[i*4+2];
- const ans=Array.from({length:40},()=>({sel:[],st:"empty",ok:false}));
- TB.forEach((t,ti)=>{const q=S.q[ti].map((v,k)=>v*(k%2?H:W)),all=[],rows=[];
-  for(let r=0;r<t.n;r++){const lum=[];for(let j=0;j<8;j++)for(let i=0;i<16;i++){const[x,y]=bil(q,i/16,(r+j/8)/t.n);lum.push(g[Math.min(H-1,Math.max(0,y|0))*W+Math.min(W-1,Math.max(0,x|0))])}
-   const paper=pct(lum,.85),s=[0,1,2,3].map(cc=>cellScore(g,W,H,q,r,t.n,cc));rows.push(s);all.push(...s)}
-  const base=pct(all,.5);
-  rows.forEach((s,r)=>{const i=t.s+r,d=s.map(v=>v-base),m=[],u=[];d.forEach((v,k)=>{if(v>=CFG.mark)m.push(L[k]);else if(v>=CFG.unsure)u.push(L[k])});
-   const a=ans[i];a.sel=m.length?m:(u.length?[L[d.indexOf(Math.max(...d))]]:[]);
-   const pgk=i>=35,good=pgk?(m.length==2&&!u.length):(m.length==1&&!u.length),none=!m.length&&!u.length;
-   a.st=none?"empty":good?"ok":"verify"})});
- ans[28]={sel:[],st:"verify",ok:false};return ans}
-/* ---------- camera ---------- */
-async function startCam(){try{S.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:2560},height:{ideal:1440}},audio:false});
- const v=document.getElementById("v");v.srcObject=S.stream;v.play();document.getElementById("snap").disabled=false;msg("Kamera aktif. Sejajarkan kertas dengan bingkai.")}
- catch(e){msg("Kamera tidak tersedia ("+(e.name||"error")+"). Gunakan tombol Unggah Foto, atau buka lewat HTTPS/localhost.")}}
-const stopCam=()=>{S.stream&&S.stream.getTracks().forEach(t=>t.stop());S.stream=null};
-const msg=t=>{const e=document.getElementById("msg");if(e)e.textContent=t};
-function setImg(src,w,h){const sc=Math.min(1,2000/Math.max(w,h)),c=document.createElement("canvas");c.width=w*sc|0;c.height=h*sc|0;c.getContext("2d").drawImage(src,0,0,c.width,c.height);S.img=c;stopCam();S.auto=autoGrid(c);if(S.auto)S.q=S.auto.q;S.stage=1;go("scan")}
-/* ---------- auto grid ---------- */
-function findGrid(g,W,H,NR=[14,14,11]){
- const I=new Float64Array((W+1)*(H+1));
- for(let y=0;y<H;y++){let r=0;for(let x=0;x<W;x++){r+=g[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+r}}
- const R=12,ink=new Uint8Array(W*H),d=new Uint8Array(W*H);
- for(let y=0;y<H;y++){const y0=Math.max(0,y-R),y1=Math.min(H,y+R+1);for(let x=0;x<W;x++){const x0=Math.max(0,x-R),x1=Math.min(W,x+R+1);
-  const m=(I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0])/((x1-x0)*(y1-y0));if(g[y*W+x]<m*.88)ink[y*W+x]=1}}
- const dil=(a,b)=>{for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const p=y*W+x;if(a[p])b[p]=b[p-1]=b[p+1]=b[p-W]=b[p+W]=1}};
- dil(ink,d);
- const lab=new Uint8Array(W*H),cs=[];
- for(let s=0;s<W*H;s++){if(!d[s]||lab[s])continue;let st=[s],a=0,x0=W,x1=0,y0=H,y1=0;lab[s]=1;
-  while(st.length&&a<4000){const p=st.pop(),x=p%W,y=(p-x)/W;a++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
-   for(const q of[p-1,p+1,p-W,p+W]){if(q<0||q>=W*H||lab[q]||!d[q])continue;if((q==p-1&&x==0)||(q==p+1&&x==W-1))continue;lab[q]=1;st.push(q)}}
-  const w=x1-x0+1,h=y1-y0+1;if(a<4000&&w>=6&&w<=28&&h>=8&&h<=28&&a>=25)cs.push({x:(x0+x1)/2,y:(y0+y1)/2,w,h})}
- if(cs.length<60)return null;
- const med=a=>a.sort((x,y)=>x-y)[a.length>>1];
- const est=P=>{const m=f=>{const r=[];P.forEach(p=>{let b=1e9;P.forEach(q=>{const v=f(p,q);if(v!=null&&v<b)b=v});if(b<1e9)r.push(b)});return med(r)};
-  return[m((p,q)=>{const dx=q.x-p.x;return dx>=25&&dx<80&&Math.abs(q.y-p.y)<10?dx:null}),m((p,q)=>{const dy=q.y-p.y;return dy>=22&&dy<70&&Math.abs(q.x-p.x)<14?dy:null})]};
- const pass=(P,wd=1.2)=>{const[cw,ch]=est(P);if(!cw||!ch)return[];const n=P.length,par=P.map((_,i)=>i),f=i=>par[i]==i?i:(par[i]=f(par[i])),L=Array(n).fill(-1),Rt=Array(n).fill(-1),sl=Array(n).fill(null);
-  for(let i=0;i<n;i++){let bd=1e9,bj=-1;for(let j=0;j<n;j++){const dx=P[j].x-P[i].x,dy=P[j].y-P[i].y;if(dx>.75*cw&&dx<wd*cw&&Math.abs(dy)<.5*ch&&dx<bd){bd=dx;bj=j}}
-   if(bj>=0){Rt[i]=bj;L[bj]=i;par[f(i)]=f(bj);sl[i]=(P[bj].y-P[i].y)/(P[bj].x-P[i].x)}
-   bd=1e9;bj=-1;for(let j=0;j<n;j++){const dx=P[j].x-P[i].x,dy=P[j].y-P[i].y;if(dy>.75*ch&&dy<2.6*ch&&Math.abs(dx)<.45*cw+.12*dy&&dy<bd){bd=dy;bj=j}}
-   if(bj>=0)par[f(i)]=f(bj)}
-  const gr={};P.forEach((_,i)=>(gr[f(i)]=gr[f(i)]||[]).push(i));
-  return Object.values(gr).filter(a=>a.length>=40).map(ids=>({ids,P,L,Rt,sl,cw,ch}))};
- let T=pass(cs),used=new Set();
- for(let k=0;k<3&&T.length<3;k++){T.forEach(t=>t.ids.forEach(i=>used.add(t.P[i])));const left=cs.filter(p=>!used.has(p)),more=pass(left,1.55);if(!more.length)break;T=T.concat(more)}
- if(T.length<3)return null;
- T=T.sort((a,b)=>b.ids.length-a.ids.length).slice(0,3);const mx=t=>t.ids.reduce((s,i)=>s+t.P[i].x,0)/t.ids.length;T.sort((a,b)=>mx(a)-mx(b));
- const fit=(pts,cw,ch,side,tg)=>{const cand=[];let best=0;
-  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dy=pts[j].y-pts[i].y;if(Math.abs(dy)<3*ch)continue;const b=(pts[j].x-pts[i].x)/dy;if(Math.abs(b)>.4)continue;const a=pts[i].x-b*pts[i].y;
-   const k=pts.filter(p=>Math.abs(p.x-(a+b*p.y))<.35*cw);if(k.length>=5&&(!tg||Math.abs(a+b*(H/2)-(tg.a+tg.b*(H/2)))<.6*cw)){cand.push({a,b,k});if(k.length>best)best=k.length}}
-  const g=cand.filter(c=>c.k.length>=.6*best);g.sort((p,q)=>side*(p.k.reduce((s,t)=>s+t.x,0)/p.k.length-q.k.reduce((s,t)=>s+t.x,0)/q.k.length));
-  if(!g.length)return null;const c=g[0],m=c.k.length,sy=c.k.reduce((s,p)=>s+p.y,0)/m,sx=c.k.reduce((s,p)=>s+p.x,0)/m;let num=0,den=0;c.k.forEach(p=>{num+=(p.y-sy)*(p.x-sx);den+=(p.y-sy)**2});const b=den?num/den:0;
-  return{a:sx-b*sy,b,pts:c.k}};
- const out=[],ok=[];
- T.forEach((t,ti)=>{const{P,L,Rt,sl,cw,ch}=t,set=new Set(t.ids),n0=NR[ti],ex=cw/2;
-  const all=t.ids.map(i=>P[i]),lf=fit(all,cw,ch,1),tg={a:lf.a+4*cw,b:lf.b},rf=fit(all,cw,ch,-1,tg)||tg;
-  let no=all.filter(p=>Math.abs(p.x-(lf.a+lf.b*p.y))<.6*cw).sort((p,q)=>p.y-q.y).filter((p,i,a)=>i==0||p.y-a[i-1].y>.5*ch);const g0=(()=>{const z=no.slice(1).map((p,i)=>p.y-no[i].y).sort((x,y)=>x-y);return z[z.length>>1]||ch})();
-  {let runs=[[no[0]]];for(let i=1;i<no.length;i++){if(no[i].y-no[i-1].y>2.3*g0)runs.push([]);runs[runs.length-1].push(no[i])}no=runs.sort((p,q)=>q.length-p.length)[0]}
-  const fl=[no[0]];
-  for(let i=1;i<no.length;i++){const gp=no[i].y-no[i-1].y,k=Math.round(gp/g0);for(let j=1;j<k;j++){const y=no[i-1].y+gp*j/k;fl.push({y,x:lf.a+lf.b*y})}fl.push(no[i])}
-  no=fl;const cnt=no.length,top=no[cnt>n0?1:0],bot=no[cnt-1];
-  const ss=t.ids.map(i=>sl[i]).filter(v=>v!=null),s=med(ss)||0;
-  ok.push((cnt==n0||cnt==n0+1)&&Math.abs(g0/ch-1)<.25);
-  const xr=y=>rf.a+rf.b*y+ex,xt=xr(top.y),xb=xr(bot.y);
-  out.push([top.x+ex,top.y+s*ex-ch/2,xt,top.y+s*(xt-top.x)-ch/2,xb,bot.y+s*(xb-bot.x)+ch/2,bot.x+ex,bot.y+s*ex+ch/2])});
- const q=out.map(o=>o.map((v,i)=>v/(i%2?H:W))),t=out[1],rv=[(t[6]-t[0])/NR[1],(t[7]-t[1])/NR[1]].map(v=>v*1.4);
- q.push([t[6],t[7],t[4],t[5],t[4]+rv[0],t[5]+rv[1],t[6]+rv[0],t[7]+rv[1]].map((v,i)=>v/(i%2?H:W)));
- return{q,ok}}
-function autoGrid(c){let best=null,sc=-1;const land=c.width>c.height;
- for(const w of[800,1200,1600])for(const rot of(land?[0,90,270]:[0])){try{
-  const rw=rot?c.height:c.width,rh=rot?c.width:c.height,W=w,H=Math.round(w*rh/rw),t=document.createElement("canvas");t.width=W;t.height=H;const x=t.getContext("2d");
-  if(rot==90){x.translate(W,0);x.rotate(Math.PI/2);x.drawImage(c,0,0,H,W)}else if(rot==270){x.translate(0,H);x.rotate(-Math.PI/2);x.drawImage(c,0,0,H,W)}else x.drawImage(c,0,0,W,H);
-  const id=x.getImageData(0,0,W,H).data,g=new Uint8Array(W*H);for(let i=0;i<W*H;i++)g[i]=.299*id[i*4]+.587*id[i*4+1]+.114*id[i*4+2];
-  const r=findGrid(g,W,H);if(!r)continue;const s=r.ok.filter(Boolean).length;
-  if(rot){r.q=r.q.map(q=>q.map((v,i)=>{const u=q[i&~1],vv=q[i|1];return rot==90?(i%2?1-u:vv):(i%2?u:1-vv)}))}
-  if(s>sc){sc=s;best=r}if(s==3)return best}catch(e){}}
- return best}
-function reAuto(){S.auto=autoGrid(S.img);if(S.auto)S.q=S.auto.q;drawAlign();msg(autoTxt())}
-function autoTxt(){const a=S.auto;return !a?"Grid otomatis gagal (pastikan seluruh tabel terlihat, terang, dan memenuhi bingkai). Atur titik manual.":a.ok.every(v=>v)?"Grid terdeteksi otomatis. Cek sekilas, lalu tekan Baca Jawaban.":"Grid terdeteksi, tapi tabel "+a.ok.map((v,i)=>v?"":i+1).filter(Boolean).join(", ")+" kurang yakin. Periksa dan geser titiknya bila perlu."}
-/* ---------- alignment editor ---------- */
-function drawAlign(){const cv=document.getElementById("al");if(!cv)return;const im=S.img,sc=Math.min(1,(cv.parentElement.clientWidth||340)/im.width);cv.width=im.width*sc;cv.height=im.height*sc;
- const x=cv.getContext("2d");x.drawImage(im,0,0,cv.width,cv.height);const cols=["#22c55e","#38bdf8","#f472b6","#facc15"];
- S.q.forEach((q,k)=>{const p=q.map((v,i)=>v*(i%2?cv.height:cv.width)),nr=k<3?TB[k].n:1,nc=k<3?4:1;x.strokeStyle=cols[k];x.lineWidth=1.5;
-  for(let r=0;r<=nr;r++){const a=bil(p,0,r/nr),b=bil(p,1,r/nr);x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}
-  for(let c=0;c<=nc;c++){const a=bil(p,c/nc,0),b=bil(p,c/nc,1);x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()}
-  for(let i=0;i<4;i++){x.fillStyle=cols[k];x.beginPath();x.arc(p[i*2],p[i*2+1],11,0,7);x.fill();x.fillStyle="#000";x.font="10px sans-serif";x.fillText(k<3?k+1:"29",p[i*2]-3,p[i*2+1]+3)}});
- let drag=null;const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
- cv.onpointerdown=e=>{const[px,py]=pos(e);let best=.06;S.q.forEach((q,k)=>{for(let i=0;i<4;i++){const d=Math.hypot(q[i*2]-px,q[i*2+1]-py);if(d<best){best=d;drag=[k,i]}}});if(drag)cv.setPointerCapture(e.pointerId)};
- cv.onpointermove=e=>{if(!drag)return;const[px,py]=pos(e);S.q[drag[0]][drag[1]*2]=px;S.q[drag[0]][drag[1]*2+1]=py;drawAlign()};
- cv.onpointerup=()=>drag=null}
-/* ---------- verification crop ---------- */
-function crop(i){const cv=document.getElementById("cr");if(!cv)return;const im=S.img,W=im.width,H=im.height;let q,r,nr;
- if(i==28){q=S.q[3];r=0;nr=1}else{const ti=i<14?0:i<28?1:2;q=S.q[ti];nr=TB[ti].n;r=i-TB[ti].s}
- q=q.map((v,k)=>v*(k%2?H:W));const pts=[bil(q,-.35,r/nr),bil(q,1,r/nr),bil(q,1,(r+1)/nr),bil(q,-.35,(r+1)/nr)];
- const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;
- cv.width=Math.min(500,w*2);cv.height=cv.width*h/w;cv.getContext("2d").drawImage(im,x0,y0,w,h,0,0,cv.width,cv.height)}
-/* ---------- views ---------- */
-const $=h=>document.getElementById("m").innerHTML=h;
-const fmt=n=>(Math.round(n*100)/100).toString().replace(".",",");
-function chips(a,K=KEY,click=true){return`<div class="chips">${a.map((x,i)=>`<div class="chip ${state(x,i,K)}" ${click?`onclick="pick(${i})"`:""}><b>${i+1}</b>${x.sel.join("")||"–"}</div>`).join("")}</div>`}
-function go(p){if(p!="scan")stopCam();S.page=p;render()}
-async function render(){document.getElementById("nav").innerHTML=PAGES.map(([k,n])=>`<button class="${S.page==k?"on":""}" onclick="go('${k}')">${n}</button>`).join("");
- await load();({dash,scan,hasil,rekap,kunci,set}[S.page])();if(S.page=="scan"&&S.stage==1)drawAlign()}
-function dash(){const r=S.res,avg=r.length?r.reduce((a,x)=>a+x.sc.total,0)/r.length:0,vf=r.reduce((a,x)=>a+(x.edited||0),0);
- $(`<div class="grid"><div class="c k"><b>${r.length}</b><span>Siswa diperiksa</span></div><div class="c k"><b>${r.length}</b><span>Lembar dikoreksi</span></div><div class="c k"><b>${fmt(avg)}</b><span>Rata-rata nilai otomatis</span></div><div class="c k"><b>${vf}</b><span>Jawaban diverifikasi guru</span></div></div>
- <div class="c"><b>Aktivitas terbaru</b>${r.slice(-6).reverse().map(x=>`<div class="mu">${x.name} (${x.kelas}) · ${fmt(x.sc.total)} poin · ${new Date(x.t).toLocaleString("id-ID")}</div>`).join("")||'<div class="mu">Belum ada pemeriksaan. Buka tab Scan.</div>'}</div>
- <div class="c mu">Nilai otomatis maksimum: ${fmt(35*CFG.pg+5*CFG.both*CFG.scale)} poin (PG + PGK). Essay diperiksa manual.</div>`)}
-function scan(){const step=["SCAN","DETEKSI","VERIFIKASI","KOREKSI","SIMPAN"],on=[0,1,2,2,3][S.stage]??0;
- const stp=`<div class="step">${step.map((s,i)=>`<div class="${i==on||(S.stage==2&&i==3)?"on":""}">${s}</div>`).join("")}</div>`;
- if(S.stage==0)return $(`${stp}<div class="c"><div class="cam"><video id="v" playsinline muted></video><div class="frame"></div></div>
-  <button class="b" onclick="startCam()">Mulai Kamera</button><button class="b" id="snap" disabled onclick="snap()">Ambil Gambar</button>
-  <label class="b s">Unggah Foto<input type="file" accept="image/*" capture="environment" hidden onchange="upl(this)"></label>
-  <p class="mu" id="msg">Letakkan lembar di tempat terang, hindari bayangan. Tangkap seluruh tabel pilihan ganda.</p></div>`);
- if(S.stage==1)return $(`${stp}<div class="c"><b>Atur area tabel</b><p class="mu">Grid dicari otomatis dari huruf dan nomor pada tabel. Hijau, biru, merah muda = tabel 1–14, 15–28, 30–40 (kolom A–D). Kuning = area tulisan tangan nomor 29. Garis kisi harus pas dengan baris; jika meleset, seret titik sudutnya.</p><p id="msg0"><b>${autoTxt()}</b></p>
-  <canvas id="al"></canvas><br><button class="b" onclick="runDetect()">Baca Jawaban</button><button class="b s" onclick="reAuto()">Deteksi Ulang Otomatis</button><button class="b s" onclick="saveQ()">Simpan Posisi Default</button><button class="b s" onclick="S.stage=0;go('scan')">Ambil Ulang</button><span class="mu" id="msg"></span></div>`);
- const sc=score(S.ans),vf=S.ans.filter(a=>a.st=="verify"&&!a.ok).length;
- $(`${stp}<div class="c"><b>Hasil pembacaan</b> <span class="mu">kuning = perlu verifikasi, ketuk untuk koreksi</span>${chips(S.ans)}</div>
-  <div class="c" id="ed"></div>
-  <div class="c"><b>Data siswa</b><br><input id="nm" placeholder="Nama siswa"> <input id="kl" placeholder="Kelas" size="6"> <input id="nt" placeholder="No. tes" size="8">
-  <p>Benar PG ${sc.pgOk} · Salah PG ${sc.pgNo} · PG ${fmt(sc.pg)} · PGK ${fmt(sc.pgk)} · <b>Total ${fmt(sc.total)}</b></p>
-  <p class="mu">${vf?`${vf} nomor belum diverifikasi. Simpan dikunci sampai semuanya dikonfirmasi.`:"Semua nomor sudah jelas."}</p>
-  <button class="b" ${vf?"disabled":""} onclick="saveRes()">Simpan Hasil</button><button class="b s" onclick="S.stage=1;go('scan')">Kembali ke Penyesuaian</button><button class="b s" onclick="S.stage=0;go('scan')">Scan Baru</button></div>`)}
-function pick(i){S.sel=i;const a=S.ans[i],pgk=i>=35;document.getElementById("ed").innerHTML=`<b>Nomor ${i+1}</b>${i==28?" (tulis tangan, OCR belum tersedia di versi ini: baca manual)":""}<br><canvas id="cr"></canvas>
- <div class="sel">${[...L].map(l=>`<button class="${a.sel.includes(l)?"on":""}" onclick="tog('${l}')">${l}</button>`).join("")}</div>
- <button class="b" onclick="conf()">Konfirmasi${pgk?" (pilih 2)":""}</button><button class="b s" onclick="S.ans[${i}].sel=[];conf()">Kosong</button>`;crop(i)}
-function tog(l){const a=S.ans[S.sel];if(a.sel.includes(l))a.sel=a.sel.filter(x=>x!=l);else a.sel=S.sel>=35?[...a.sel,l].slice(-2):[l];a.sel.sort();pick(S.sel)}
-function conf(){const a=S.ans[S.sel];a.ok=true;a.edited=1;scan();pick(S.sel)}
-async function saveQ(){await kvset("quads",S.q);msg("Posisi tersimpan sebagai default.")}
-async function runDetect(){msg("Membaca…");await new Promise(r=>setTimeout(r,30));S.ans=detect();S.stage=2;S.sel=-1;scan()}
-async function saveRes(){const a=S.ans.map(x=>({sel:x.sel,edited:x.edited||0})),sc=score(a);
- const rec={name:$$("nm")||"(tanpa nama)",kelas:$$("kl")||"-",tes:$$("nt")||"-",a,sc,edited:S.ans.filter(x=>x.edited).length,t:Date.now(),essay:null};
- await rq((await st("results","readwrite")).add(rec));S.stage=0;go("hasil")}
-const $$=id=>(document.getElementById(id)||{}).value||"";
-function snap(){const v=document.getElementById("v");setImg(v,v.videoWidth,v.videoHeight)}
-function upl(inp){const f=inp.files[0];if(!f)return;const im=new Image();im.onload=()=>setImg(im,im.naturalWidth,im.naturalHeight);im.src=URL.createObjectURL(f)}
-function hasil(){const r=S.res.slice().reverse();$(r.length?r.map(x=>`<div class="c"><b>${x.name}</b> · ${x.kelas} · tes ${x.tes}<div class="mu">PG benar ${x.sc.pgOk}, salah ${x.sc.pgNo} · PG ${fmt(x.sc.pg)} · PGK ${fmt(x.sc.pgk)} · <b>Total ${fmt(x.sc.total)}</b></div>
- <div class="mu">Salah: ${x.sc.wrong.join(", ")||"-"}<br>Kosong: ${x.sc.empty.join(", ")||"-"}</div>${chips(x.a,KEY,false)}
- <p>Nilai essay (0–40): <input type="number" min="0" max="40" step="0.5" value="${x.essay??""}" style="width:80px" onchange="essay(${x.id},this.value)"> ${x.essay!=null?`→ Nilai gabungan <b>${fmt(x.sc.total+ +x.essay)}</b>`:""}
- <button class="b s" onclick="del(${x.id},this)">Hapus</button></p></div>`).join(""):'<div class="c mu">Belum ada hasil tersimpan.</div>')}
-async function essay(id,v){const s=await st("results","readwrite"),r=await rq(s.get(id));r.essay=v===""?null:+v;await rq((await st("results","readwrite")).put(r));render()}
-async function del(id,b){if(b.dataset.s!="1"){b.dataset.s=1;b.textContent="Yakin hapus?";return}await rq((await st("results","readwrite")).delete(id));render()}
-let RF={q:"",k:"",sort:"nama"};
-function rekap(){let r=S.res.filter(x=>(!RF.k||x.kelas==RF.k)&&x.name.toLowerCase().includes(RF.q.toLowerCase()));
- r.sort((a,b)=>RF.sort=="nilai"?b.sc.total-a.sc.total:a.name.localeCompare(b.name));const ks=[...new Set(S.res.map(x=>x.kelas))];
- const csv=["No,Nama,Kelas,Benar PG,Salah PG,Nilai PGK,Total otomatis,Essay"].concat(r.map((x,i)=>[i+1,`"${x.name}"`,x.kelas,x.sc.pgOk,x.sc.pgNo,x.sc.pgk,x.sc.total,x.essay??""].join(","))).join("\n");
- window._csv=csv;$(`<div class="c np"><input placeholder="Cari nama" value="${RF.q}" oninput="RF.q=this.value;rekap()"> <select onchange="RF.k=this.value;rekap()"><option value="">Semua kelas</option>${ks.map(k=>`<option ${RF.k==k?"selected":""}>${k}</option>`).join("")}</select>
- <select onchange="RF.sort=this.value;rekap()"><option value="nama">Urut nama</option><option value="nilai" ${RF.sort=="nilai"?"selected":""}>Urut nilai</option></select>
- <button class="b" onclick="dl()">Unduh CSV</button><button class="b s" onclick="cp()">Salin CSV</button></div>
- <div class="c" style="overflow-x:auto"><table><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Benar PG</th><th>Salah PG</th><th>PGK</th><th>Total</th></tr>${r.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}</td><td>${x.kelas}</td><td>${x.sc.pgOk}</td><td>${x.sc.pgNo}</td><td>${fmt(x.sc.pgk)}</td><td><b>${fmt(x.sc.total)}</b></td></tr>`).join("")}</table></div>
- <p class="mu np">Jika unduhan diblokir, gunakan Salin CSV lalu tempel ke Excel. Untuk PDF, gunakan menu Export → PDF pada halaman artifact ini.</p>`)}
-function dl(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+window._csv],{type:"text/csv"}));a.download="rekap-nilai.csv";a.click()}
-function cp(){try{navigator.clipboard.writeText(window._csv)}catch(e){}$("")||0;rekap()}
-function kunci(){$(`<div class="c"><b>Kunci jawaban</b><p class="mu">PG: satu huruf. PGK: dua huruf (mis. AC). Nomor 29 tetap dihitung 1 poin.</p><div class="grid">${KEY.map((k,i)=>`<div>${i+1} <input size="3" maxlength="${i<35?1:2}" value="${k}" style="width:56px;text-transform:uppercase" onchange="KEY[${i}]=this.value.toUpperCase().split('').sort().join('')"></div>`).join("")}</div>
- <button class="b" onclick="kvset('key',KEY);this.textContent='Tersimpan'">Simpan Kunci</button></div>`)}
-function set(){const f=(k,l,s=.5)=>`<div>${l}: <input type="number" step="${s}" value="${CFG[k]}" style="width:80px" onchange="CFG[k='${k}']=+this.value"></div>`;
- $(`<div class="c"><b>Bobot penilaian</b>${f("pg","Poin per PG",.5)}${f("both","PGK dua benar")}${f("one","PGK satu benar")}${f("scale","Skala PGK (2 = total PGK 25 sesuai pedoman kertas)",.5)}
- <b>Sensitivitas deteksi X</b>${f("mark","Batas tertandai (naikkan jika banyak salah deteksi)",.01)}${f("unsure","Batas ragu (perlu verifikasi)",.01)}
- <button class="b" onclick="kvset('cfg',CFG);this.textContent='Tersimpan'">Simpan Pengaturan</button></div>
- <div class="c mu"><b>Keterbatasan</b><br>Deteksi X memakai analisis piksel (ketebalan tinta + goresan diagonal dibanding kotak kosong), tanpa OpenCV dan tanpa OCR. Penyesuaian sudut tabel dilakukan manual. Nomor 29 dibaca guru dari potongan gambar. Semua hasil ragu wajib dikonfirmasi sebelum disimpan. Data tersimpan di IndexedDB peramban perangkat ini.</div>`)}
-(async()=>{S.q=(await kvget("quads"))||JSON.parse(JSON.stringify(DEF.t));KEY=(await kvget("key"))||KEY;CFG=Object.assign(CFG,await kvget("cfg")||{});render()})();
-</script></body></html>
+(()=>{
+const $=id=>document.getElementById(id), letters=['A','B','C','D'];
+let key=Array.from({length:40},(_,i)=>({type:i<35?'single':'multi',answers:[]})), stream=null, photo=null, cal=[], calibration=null, lastResult=null, records=[];
+try{const k=JSON.parse(localStorage.getItem('omr-key'));if(k?.length===40)key=k.map((q,i)=>({...q,type:i<35?'single':'multi'}));calibration=JSON.parse(localStorage.getItem('omr-cal'));records=JSON.parse(localStorage.getItem('omr-records'))||[]}catch(e){}
+function tab(name){document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('hidden',x.id!==name));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function renderKey(){ $('keyGrid').innerHTML='';key.forEach((q,i)=>{q.type=i<35?'single':'multi';let d=document.createElement('div');d.className='qitem';d.innerHTML=`<strong>Nomor ${i+1} <span class="small">(${i<35?'PG biasa • 1 jawaban':'PG kompleks • 2 jawaban'})</span></strong><div class="opts">${letters.map(l=>`<label><input type="checkbox" value="${l}"> ${l}</label>`).join('')}</div>`;d.querySelectorAll('input').forEach(c=>{c.checked=q.answers.includes(c.value);c.onchange=()=>{let selected=[...d.querySelectorAll('input:checked')].map(o=>o.value);if(q.type==='single'&&selected.length>1){c.checked=false;selected=[...d.querySelectorAll('input:checked')].map(o=>o.value)}if(q.type==='multi'&&selected.length>2){c.checked=false;selected=[...d.querySelectorAll('input:checked')].map(o=>o.value)}q.answers=selected}});$('keyGrid').append(d)})}
+renderKey();
+$('saveKey').onclick=()=>{if(key.some((q,i)=>q.answers.length!==(i<35?1:2))){ $('keyMsg').textContent='Nomor 1–35 harus memiliki tepat 1 kunci; nomor 36–40 harus memiliki tepat 2 kunci.';return}key.forEach((q,i)=>q.type=i<35?'single':'multi');localStorage.setItem('omr-key',JSON.stringify(key));$('keyMsg').textContent='Kunci berhasil disimpan di perangkat dengan aturan 1–35 satu jawaban dan 36–40 dua jawaban.'};
+$('exportKey').onclick=()=>download('kunci_jawaban.json',JSON.stringify(key,null,2),'application/json');
+$('threshold').oninput=e=>$('thresholdVal').textContent=e.target.value;
+function download(name,data,type='text/csv;charset=utf-8'){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('startCam').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('video').srcObject=stream;$('video').classList.remove('hidden');$('capture').classList.add('hidden');$('takePhoto').disabled=false;$('camMsg').textContent='Kamera aktif.'}catch(e){$('camMsg').textContent='Kamera tidak dapat dibuka: '+e.message+'. Gunakan HTTPS dan izinkan akses kamera.'}};
+function setPhoto(src){photo=src;$('capture').width=src.width;$('capture').height=src.height;$('capture').getContext('2d').drawImage(src,0,0);$('capture').classList.remove('hidden');$('video').classList.add('hidden');$('calWrap').classList.remove('hidden');$('scanBtn').disabled=true;cal=[];drawCal();$('camMsg').textContent='Foto siap. Lakukan kalibrasi empat titik pada gambar ini.'}
+$('takePhoto').onclick=()=>{let v=$('video'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);let im=new Image();im.onload=()=>setPhoto(im);im.src=c.toDataURL('image/jpeg',.95)};
+$('filePhoto').onchange=e=>{let f=e.target.files[0];if(!f)return;let im=new Image();im.onload=()=>setPhoto(im);im.src=URL.createObjectURL(f)};
+const prompts=['A nomor 1','D nomor 1','A nomor 40','D nomor 40'];
+function drawCal(){let c=$('calCanvas');if(!photo)return;let maxW=Math.min(c.parentElement.clientWidth||700,800),scale=Math.min(maxW/photo.width,1);c.width=Math.round(photo.width*scale);c.height=Math.round(photo.height*scale);let x=c.getContext('2d');x.drawImage(photo,0,0,c.width,c.height);cal.forEach((p,i)=>{x.beginPath();x.arc(p.x*c.width,p.y*c.height,Math.max(7,c.width*.009),0,Math.PI*2);x.strokeStyle='#ff302f';x.lineWidth=3;x.stroke();x.fillStyle='#ff302f';x.fillText(String(i+1),p.x*c.width+8,p.y*c.height-8)});$('calPrompt').textContent=cal.length<4?`Titik ${cal.length+1} dari 4: sentuh pusat bulatan ${prompts[cal.length]}.`:'Empat titik sudah ditandai. Periksa posisi lalu simpan kalibrasi.';$('saveCal').disabled=cal.length!==4}
+$('calCanvas').onclick=e=>{if(cal.length>=4)return;let r=e.currentTarget.getBoundingClientRect();cal.push({x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});drawCal()};
+$('resetCal').onclick=()=>{cal=[];drawCal()};
+$('saveCal').onclick=()=>{calibration={points:cal.map(p=>({...p})),width:photo.width,height:photo.height};localStorage.setItem('omr-cal',JSON.stringify(calibration));$('scanBtn').disabled=false;$('scanMsg').textContent='Kalibrasi tersimpan untuk foto ini. Untuk foto berikutnya, jaga posisi dan skala lembar tetap sama; bila berubah, kalibrasi ulang.'};
+function bilinear(u,v,p){let [a,b,c,d]=p;return{x:(1-u)*(1-v)*a.x+u*(1-v)*b.x+(1-u)*v*c.x+u*v*d.x,y:(1-u)*(1-v)*a.y+u*(1-v)*b.y+(1-u)*v*c.y+u*v*d.y}}
+function analyze(){if(!photo||!calibration||key.some(q=>!q.answers.length)){alert('Pastikan foto, kalibrasi, dan semua kunci jawaban sudah tersedia.');return}
+let c=document.createElement('canvas');c.width=photo.width;c.height=photo.height;let ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(photo,0,0);let img=ctx.getImageData(0,0,c.width,c.height),d=img.data,w=c.width,h=c.height;
+let gray=new Uint8Array(w*h);for(let i=0,j=0;i<d.length;i+=4,j++)gray[j]=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+let p=calibration.points, results=[],threshold=Number($('threshold').value);
+for(let q=0;q<40;q++){let vals=[];for(let o=0;o<4;o++){let u=o/3,v=q/39,pt=bilinear(u,v,p),cx=pt.x*w,cy=pt.y*h;let rad=Math.max(4,Math.min(w,h)*.0075),sum=0,n=0;for(let yy=Math.max(0,Math.floor(cy-rad));yy<Math.min(h,Math.ceil(cy+rad));yy++)for(let xx=Math.max(0,Math.floor(cx-rad));xx<Math.min(w,Math.ceil(cx+rad));xx++){let dx=xx-cx,dy=yy-cy;if(dx*dx+dy*dy<rad*rad){sum+=(255-gray[yy*w+xx])/255;n++}}vals.push(n?sum/n:0)}
+let max=Math.max(...vals),picked=vals.map((v,i)=>v>threshold&&v>max*.52?letters[i]:null).filter(Boolean);
+let k=key[q],score=0;if(k.type==='single'){score=picked.length===1&&picked[0]===k.answers[0]?1:0}else{let hit=picked.filter(a=>k.answers.includes(a)).length,wrong=picked.filter(a=>!k.answers.includes(a)).length;score=Math.max(0,(hit-wrong)/k.answers.length);score=Math.min(1,score)}
+results.push({no:q+1,answer:picked.join(', ')||'—',correct:k.answers.join(', '),score,type:k.type,vals:vals.map(v=>v.toFixed(2))})}
+let total=results.reduce((s,r)=>s+r.score,0),score=total/40*100;lastResult={name:$('studentName').value.trim()||'Tanpa nama',klass:$('studentClass').value.trim(),score,results,date:new Date().toLocaleString('id-ID')};showResult(lastResult);tab('results')}
+function showResult(r){$('resultEmpty').classList.add('hidden');$('resultArea').classList.remove('hidden');$('score').textContent=r.score.toFixed(2);$('correct').textContent=r.results.reduce((s,x)=>s+x.score,0).toFixed(2);$('wrong').textContent=(40-r.results.reduce((s,x)=>s+x.score,0)).toFixed(2);$('resultIdentity').textContent=`${r.name} • ${r.klass||'Kelas tidak diisi'} • ${r.date}`;$('resultRows').innerHTML=r.results.map(x=>`<tr><td>${x.no}</td><td>${x.correct}</td><td>${x.answer}</td><td>${x.score.toFixed(2)}</td><td class="${x.score===1?'good':x.score===0?'bad':''}">${x.score===1?'Benar':x.score===0?'Salah/kosong':'Parsial'}</td></tr>`).join('')}
+$('scanBtn').onclick=analyze;
+$('saveResult').onclick=()=>{if(!lastResult)return;records.push(lastResult);localStorage.setItem('omr-records',JSON.stringify(records));renderRecords();$('scanMsg').textContent='Hasil peserta disimpan.'};
+function renderRecords(){$('recordsEmpty').classList.toggle('hidden',records.length>0);$('recordsTable').classList.toggle('hidden',records.length===0);$('recordsRows').innerHTML=records.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.klass)}</td><td>${r.score.toFixed(2)}</td><td>${esc(r.date)}</td></tr>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderRecords();
+$('exportCsv').onclick=()=>{if(!lastResult)return;let rows=[['No','Kunci','Jawaban','Skor','Jenis'],...lastResult.results.map(x=>[x.no,x.correct,x.answer,x.score,x.type])];download('hasil_'+lastResult.name.replace(/\W+/g,'_')+'.csv',rows.map(r=>r.join(';')).join('\n'))};
+$('exportRecords').onclick=()=>download('rekap_nilai.csv',[['Nama','Kelas','Nilai','Tanggal'],...records.map(r=>[r.name,r.klass,r.score.toFixed(2),r.date])].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n'));
+$('clearRecords').onclick=()=>{if(confirm('Hapus semua rekap peserta dari perangkat ini?')){records=[];localStorage.removeItem('omr-records');renderRecords()}};
+if(calibration)$('scanMsg').textContent='Kalibrasi terakhir tersedia. Kalibrasi foto baru jika posisi lembar berubah.';
+})();
+</script>
+</body></html>
